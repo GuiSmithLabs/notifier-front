@@ -1,0 +1,33 @@
+{
+  "app": {
+    "name": "Notifier"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "breadcrumbs": "Navigation",
+    "menu": "Menu"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Access the Notifier dashboard",
+    "email": "E-mail",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "invalidCredentials": "Invalid e-mail or password.",
+    "genericError": "Could not sign in. Please try again."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hello, {{name}}!",
+    "empty": "More screens coming soon."
+  },
+  "shell": {
+    "logout": "Sign out",
+    "openMenu": "Open menu"
+  },
+  "common": {
+    "loading": "Loading..."
+  }
+}

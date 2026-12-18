@@ -1,0 +1,33 @@
+{
+  "app": {
+    "name": "Notifier"
+  },
+  "nav": {
+    "home": "Início",
+    "dashboard": "Painel",
+    "breadcrumbs": "Navegação",
+    "menu": "Menu"
+  },
+  "login": {
+    "title": "Entrar",
+    "subtitle": "Acesse o painel do Notifier",
+    "email": "E-mail",
+    "password": "Senha",
+    "submit": "Entrar",
+    "submitting": "Entrando...",
+    "invalidCredentials": "E-mail ou senha inválidos.",
+    "genericError": "Não foi possível entrar. Tente novamente."
+  },
+  "dashboard": {
+    "title": "Painel",
+    "welcome": "Olá, {{name}}!",
+    "empty": "Em breve, mais telas por aqui."
+  },
+  "shell": {
+    "logout": "Sair",
+    "openMenu": "Abrir menu"
+  },
+  "common": {
+    "loading": "Carregando..."
+  }
+}
