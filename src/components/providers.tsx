@@ -6,13 +6,17 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { I18nextProvider } from "react-i18next";
-import i18n, { detectBrowserLanguage } from "@/i18n";
+import i18n, { LANGUAGE_STORAGE_KEY, resolveLanguage } from "@/i18n";
 import { SessionProvider } from "@/hooks/use-session";
 import { theme } from "@/lib/theme";
 
 export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
-    void i18n.changeLanguage(detectBrowserLanguage(navigator.language));
+    const language = resolveLanguage(
+      localStorage.getItem(LANGUAGE_STORAGE_KEY),
+      navigator.language,
+    );
+    void i18n.changeLanguage(language);
   }, []);
 
   return (

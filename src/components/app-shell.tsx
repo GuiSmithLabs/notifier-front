@@ -23,6 +23,7 @@ import { useLogout } from "@/hooks/use-logout";
 import { useSession } from "@/hooks/use-session";
 import { ROUTES } from "@/lib/routes";
 import { Breadcrumbs } from "./breadcrumbs";
+import { LanguageSwitch } from "./language-switch";
 
 const SIDEBAR_WIDTH = 232;
 
@@ -54,6 +55,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
           {t("app.name")}
         </Typography>
+        <Box sx={{ ml: "auto" }}>
+          <LanguageSwitch />
+        </Box>
       </Box>
 
       <List component="nav" aria-label={t("nav.menu")} disablePadding>

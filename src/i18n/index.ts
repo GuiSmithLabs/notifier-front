@@ -3,10 +3,14 @@ import { initReactI18next } from "react-i18next";
 import enUS from "./locales/en-US.json";
 import ptBR from "./locales/pt-BR.json";
 
-export const DEFAULT_LANGUAGE = "pt-BR";
+export const LANGUAGES = ["pt-BR", "en-US"] as const;
+export type Language = (typeof LANGUAGES)[number];
+
+export const DEFAULT_LANGUAGE: Language = "pt-BR";
+export const LANGUAGE_STORAGE_KEY = "notifier.language";
 
 // Inicia sempre em pt-BR para que o HTML estático e a hidratação coincidam;
-// o idioma do navegador é aplicado depois da hidratação (ver Providers).
+// o idioma escolhido (ou o do navegador) é aplicado depois da hidratação (ver Providers).
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({
     resources: { "pt-BR": { translation: ptBR }, "en-US": { translation: enUS } },
@@ -16,7 +20,16 @@ if (!i18n.isInitialized) {
   });
 }
 
-export const detectBrowserLanguage = (navigatorLanguage: string): string =>
-  navigatorLanguage.toLowerCase().startsWith("en") ? "en-US" : DEFAULT_LANGUAGE;
+const isLanguage = (value: string | null): value is Language =>
+  LANGUAGES.includes(value as Language);
+
+// Prioridade: escolha salva pelo usuário > idioma do navegador > padrão
+export const resolveLanguage = (stored: string | null, navigatorLanguage: string): Language => {
+  if (isLanguage(stored)) return stored;
+  return navigatorLanguage.toLowerCase().startsWith("en") ? "en-US" : DEFAULT_LANGUAGE;
+};
+
+export const otherLanguage = (language: string): Language =>
+  language === "en-US" ? "pt-BR" : "en-US";
 
 export default i18n;
