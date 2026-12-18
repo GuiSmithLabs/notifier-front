@@ -20,13 +20,19 @@ if (!i18n.isInitialized) {
   });
 }
 
-const isLanguage = (value: string | null): value is Language =>
+export const isLanguage = (value: string | null | undefined): value is Language =>
   LANGUAGES.includes(value as Language);
 
 // Prioridade: escolha salva pelo usuário > idioma do navegador > padrão
 export const resolveLanguage = (stored: string | null, navigatorLanguage: string): Language => {
   if (isLanguage(stored)) return stored;
   return navigatorLanguage.toLowerCase().startsWith("en") ? "en-US" : DEFAULT_LANGUAGE;
+};
+
+// Aplica o idioma na interface e o guarda no navegador (usado também antes do login)
+export const applyLanguage = (language: Language): void => {
+  localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+  void i18n.changeLanguage(language);
 };
 
 export const otherLanguage = (language: string): Language =>

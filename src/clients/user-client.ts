@@ -8,12 +8,14 @@ export interface User {
   createdAt: string;
   updatedAt: string;
   lastLoggedAt: string | null;
+  language: string;
 }
 
 export interface CreateUserInput {
   name: string;
   email: string;
   password: string;
+  language?: string;
 }
 
 export type UpdateUserInput = Partial<CreateUserInput>;

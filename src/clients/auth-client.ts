@@ -9,6 +9,7 @@ export interface SessionUser {
   id: string;
   name: string;
   email: string;
+  language: string;
 }
 
 export const authClient = {

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { authClient, type SessionUser } from "@/clients/auth-client";
+import { applyLanguage, isLanguage } from "@/i18n";
 
 type SessionStatus = "loading" | "authenticated" | "unauthenticated";
 
@@ -23,6 +24,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const applyMe = useCallback((me: SessionUser | null) => {
     setUser(me);
+    // O idioma salvo na conta vale sobre o do navegador
+    if (me && isLanguage(me.language)) applyLanguage(me.language);
     setStatus(me ? "authenticated" : "unauthenticated");
   }, []);
 
