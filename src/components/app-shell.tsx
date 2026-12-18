@@ -16,6 +16,7 @@ import Typography from "@mui/material/Typography";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
+import PeopleIcon from "@mui/icons-material/People";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import { useTranslation } from "react-i18next";
 import { useLogout } from "@/hooks/use-logout";
@@ -24,6 +25,11 @@ import { ROUTES } from "@/lib/routes";
 import { Breadcrumbs } from "./breadcrumbs";
 
 const SIDEBAR_WIDTH = 232;
+
+const NAV_ITEMS = [
+  { href: ROUTES.dashboard, labelKey: "nav.dashboard", Icon: DashboardIcon },
+  { href: ROUTES.users, labelKey: "nav.users", Icon: PeopleIcon },
+];
 
 const initialsOf = (name?: string) =>
   (name ?? "")
@@ -51,21 +57,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       </Box>
 
       <List component="nav" aria-label={t("nav.menu")} disablePadding>
-        <ListItemButton
-          component={NextLink}
-          href={ROUTES.dashboard}
-          selected={pathname.startsWith(ROUTES.dashboard)}
-          onClick={() => setMobileOpen(false)}
-          sx={{ borderRadius: 2, minHeight: 44, gap: 0.5 }}
-        >
-          <ListItemIcon sx={{ minWidth: 36, color: "inherit" }}>
-            <DashboardIcon fontSize="small" />
-          </ListItemIcon>
-          <ListItemText
-            primary={t("nav.dashboard")}
-            slotProps={{ primary: { sx: { fontSize: 14 } } }}
-          />
-        </ListItemButton>
+        {NAV_ITEMS.map(({ href, labelKey, Icon }) => (
+          <ListItemButton
+            key={href}
+            component={NextLink}
+            href={href}
+            selected={pathname.startsWith(href)}
+            onClick={() => setMobileOpen(false)}
+            sx={{ borderRadius: 2, minHeight: 44, gap: 0.5 }}
+          >
+            <ListItemIcon sx={{ minWidth: 36, color: "inherit" }}>
+              <Icon fontSize="small" />
+            </ListItemIcon>
+            <ListItemText primary={t(labelKey)} slotProps={{ primary: { sx: { fontSize: 14 } } }} />
+          </ListItemButton>
+        ))}
       </List>
 
       <Box sx={{ mt: "auto", display: "flex", alignItems: "center", gap: 1.25, px: 1 }}>
