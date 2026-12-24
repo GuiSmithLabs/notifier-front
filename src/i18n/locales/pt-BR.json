@@ -7,7 +7,8 @@
     "dashboard": "Painel",
     "breadcrumbs": "Navegação",
     "menu": "Menu",
-    "users": "Usuários"
+    "users": "Usuários",
+    "projects": "Projetos"
   },
   "login": {
     "title": "Entrar",
@@ -31,15 +32,15 @@
     "switchToPortuguese": "Mudar para português (Brasil)"
   },
   "common": {
-    "loading": "Carregando..."
+    "loading": "Carregando...",
+    "newBreadcrumb": "Novo",
+    "editBreadcrumb": "Editar"
   },
   "users": {
     "title": "Usuários",
     "new": "Novo usuário",
     "newTitle": "Novo usuário",
     "editTitle": "Editar usuário",
-    "newBreadcrumb": "Novo",
-    "editBreadcrumb": "Editar",
     "columns": {
       "name": "Nome",
       "email": "E-mail",
@@ -66,6 +67,34 @@
       "genericError": "Não foi possível salvar. Tente novamente.",
       "loadFailed": "Não foi possível carregar os usuários.",
       "notFound": "Usuário não encontrado."
+    }
+  },
+  "projects": {
+    "title": "Projetos",
+    "new": "Novo projeto",
+    "newTitle": "Novo projeto",
+    "editTitle": "Editar projeto",
+    "columns": {
+      "name": "Nome",
+      "description": "Descrição",
+      "active": "Status",
+      "createdAt": "Criado em",
+      "updatedAt": "Atualizado em"
+    },
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "form": {
+      "name": "Nome",
+      "description": "Descrição",
+      "active": "Projeto ativo",
+      "save": "Salvar",
+      "saving": "Salvando...",
+      "cancel": "Cancelar"
+    },
+    "errors": {
+      "genericError": "Não foi possível salvar. Tente novamente.",
+      "loadFailed": "Não foi possível carregar os projetos.",
+      "notFound": "Projeto não encontrado."
     }
   }
 }

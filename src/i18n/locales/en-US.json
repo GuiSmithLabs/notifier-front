@@ -7,7 +7,8 @@
     "dashboard": "Dashboard",
     "breadcrumbs": "Navigation",
     "menu": "Menu",
-    "users": "Users"
+    "users": "Users",
+    "projects": "Projects"
   },
   "login": {
     "title": "Sign in",
@@ -31,15 +32,15 @@
     "switchToPortuguese": "Switch to Portuguese (Brazil)"
   },
   "common": {
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "newBreadcrumb": "New",
+    "editBreadcrumb": "Edit"
   },
   "users": {
     "title": "Users",
     "new": "New user",
     "newTitle": "New user",
     "editTitle": "Edit user",
-    "newBreadcrumb": "New",
-    "editBreadcrumb": "Edit",
     "columns": {
       "name": "Name",
       "email": "E-mail",
@@ -66,6 +67,34 @@
       "genericError": "Could not save. Please try again.",
       "loadFailed": "Could not load users.",
       "notFound": "User not found."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "new": "New project",
+    "newTitle": "New project",
+    "editTitle": "Edit project",
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "active": "Status",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at"
+    },
+    "active": "Active",
+    "inactive": "Inactive",
+    "form": {
+      "name": "Name",
+      "description": "Description",
+      "active": "Active project",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "genericError": "Could not save. Please try again.",
+      "loadFailed": "Could not load the projects.",
+      "notFound": "Project not found."
     }
   }
 }

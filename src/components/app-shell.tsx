@@ -16,6 +16,7 @@ import Typography from "@mui/material/Typography";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
+import FolderOpenIcon from "@mui/icons-material/FolderOpen";
 import PeopleIcon from "@mui/icons-material/People";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import { useTranslation } from "react-i18next";
@@ -29,6 +30,7 @@ const SIDEBAR_WIDTH = 232;
 
 const NAV_ITEMS = [
   { href: ROUTES.dashboard, labelKey: "nav.dashboard", Icon: DashboardIcon },
+  { href: ROUTES.projects, labelKey: "nav.projects", Icon: FolderOpenIcon },
   { href: ROUTES.users, labelKey: "nav.users", Icon: PeopleIcon },
 ];
 

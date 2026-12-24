@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { userClient, type User } from "@/clients/user-client";
-import { toUserLoadFailure } from "@/lib/user-errors";
-
-export type UserLoadState = "loading" | "ready" | "notFound" | "failed";
+import { toLoadFailure, type LoadState } from "@/lib/load-failure";
 
 export function useUser(id: string | null) {
   const [user, setUser] = useState<User | null>(null);
-  const [state, setState] = useState<UserLoadState>("loading");
+  const [state, setState] = useState<LoadState>("loading");
 
   useEffect(() => {
     if (!id) return;
@@ -21,7 +19,7 @@ export function useUser(id: string | null) {
         setState("ready");
       })
       .catch((err) => {
-        if (active) setState(toUserLoadFailure(err));
+        if (active) setState(toLoadFailure(err));
       });
     return () => {
       active = false;
@@ -29,5 +27,5 @@ export function useUser(id: string | null) {
   }, [id]);
 
   // Sem id na URL não há o que carregar
-  return { user, state: id ? state : ("notFound" as UserLoadState) };
+  return { user, state: id ? state : ("notFound" as LoadState) };
 }

@@ -1,0 +1,89 @@
+"use client";
+
+import { useMemo } from "react";
+import { useRouter } from "next/navigation";
+import { DataGrid, type GridColDef } from "@mui/x-data-grid";
+import { enUS, ptBR } from "@mui/x-data-grid/locales";
+import Alert from "@mui/material/Alert";
+import Chip from "@mui/material/Chip";
+import { useTranslation } from "react-i18next";
+import type { Project } from "@/clients/project-client";
+import { ROUTES } from "@/lib/routes";
+
+interface ProjectsGridProps {
+  projects: Project[];
+  loading: boolean;
+  failed: boolean;
+}
+
+// Ordenação, filtros e paginação rodam no navegador sobre a lista completa
+export function ProjectsGrid({ projects, loading, failed }: ProjectsGridProps) {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const dateTime = useMemo(
+    () => new Intl.DateTimeFormat(i18n.language, { dateStyle: "short", timeStyle: "short" }),
+    [i18n.language],
+  );
+
+  const columns = useMemo<GridColDef<Project>[]>(
+    () => [
+      { field: "name", headerName: t("projects.columns.name"), flex: 1, minWidth: 180 },
+      {
+        field: "description",
+        headerName: t("projects.columns.description"),
+        flex: 1.6,
+        minWidth: 240,
+      },
+      {
+        field: "active",
+        headerName: t("projects.columns.active"),
+        type: "boolean",
+        width: 120,
+        renderCell: ({ value }) => (
+          <Chip
+            size="small"
+            color={value ? "success" : "default"}
+            label={value ? t("projects.active") : t("projects.inactive")}
+            variant="outlined"
+          />
+        ),
+      },
+      {
+        field: "createdAt",
+        headerName: t("projects.columns.createdAt"),
+        type: "dateTime",
+        width: 170,
+        valueGetter: (value: string) => new Date(value),
+        valueFormatter: (value: Date) => dateTime.format(value),
+      },
+      {
+        field: "updatedAt",
+        headerName: t("projects.columns.updatedAt"),
+        type: "dateTime",
+        width: 170,
+        valueGetter: (value: string) => new Date(value),
+        valueFormatter: (value: Date) => dateTime.format(value),
+      },
+    ],
+    [t, dateTime],
+  );
+
+  if (failed) return <Alert severity="error">{t("projects.errors.loadFailed")}</Alert>;
+
+  return (
+    <DataGrid
+      rows={projects}
+      columns={columns}
+      loading={loading}
+      showToolbar
+      disableRowSelectionOnClick
+      onRowClick={({ id }) => router.push(ROUTES.editProject(String(id)))}
+      pageSizeOptions={[10, 25, 50, 100]}
+      initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+      localeText={
+        (i18n.language === "en-US" ? enUS : ptBR).components.MuiDataGrid.defaultProps.localeText
+      }
+      sx={{ "& .MuiDataGrid-row": { cursor: "pointer" }, minHeight: 320 }}
+    />
+  );
+}

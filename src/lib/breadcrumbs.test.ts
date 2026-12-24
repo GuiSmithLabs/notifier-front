@@ -8,10 +8,10 @@ describe("buildBreadcrumbs", () => {
   });
 
   it("prefixes Home and keeps untranslated segments as-is", () => {
-    expect(buildBreadcrumbs("/projects/detail/")).toEqual([
+    expect(buildBreadcrumbs("/unknown/detail/")).toEqual([
       { labelKey: "nav.home", href: "/dashboard/" },
-      { label: "projects", href: "/projects/" },
-      { label: "detail", href: "/projects/detail/" },
+      { label: "unknown", href: "/unknown/" },
+      { label: "detail", href: "/unknown/detail/" },
     ]);
   });
 });
