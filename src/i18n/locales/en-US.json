@@ -8,7 +8,9 @@
     "breadcrumbs": "Navigation",
     "menu": "Menu",
     "users": "Users",
-    "projects": "Projects"
+    "projects": "Projects",
+    "smtpConfigurations": "SMTP configurations",
+    "smtpMessages": "SMTP messages"
   },
   "login": {
     "title": "Sign in",
@@ -34,7 +36,15 @@
   "common": {
     "loading": "Loading...",
     "newBreadcrumb": "New",
-    "editBreadcrumb": "Edit"
+    "editBreadcrumb": "Edit",
+    "detailBreadcrumb": "Details",
+    "project": "Project",
+    "active": "Active",
+    "inactive": "Inactive",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "back": "Back"
   },
   "users": {
     "title": "Users",
@@ -95,6 +105,125 @@
       "genericError": "Could not save. Please try again.",
       "loadFailed": "Could not load the projects.",
       "notFound": "Project not found."
+    },
+    "delete": {
+      "title": "Delete project",
+      "description": "Deletion is permanent. Projects with linked tokens or SMTP configurations cannot be deleted.",
+      "button": "Delete project",
+      "confirmTitle": "Delete this project?",
+      "confirmMessage": "This action cannot be undone.",
+      "failed": "The project could not be deleted. It most likely still has linked tokens, SMTP configurations or messages."
+    }
+  },
+  "tokens": {
+    "title": "Access tokens",
+    "description": "Used by the client's system to send messages through this project's API.",
+    "generate": "Generate token",
+    "empty": "This project has no tokens yet.",
+    "never": "Never",
+    "delete": "Delete token",
+    "copy": "Copy token",
+    "loadFailed": "Could not load the tokens.",
+    "actionFailed": "Could not complete the action. Try again.",
+    "confirmDeleteTitle": "Delete this token?",
+    "confirmDeleteMessage": "Whoever uses this token will no longer be able to send messages.",
+    "createdTitle": "Token generated",
+    "createdWarning": "Copy the token now. It will not be shown again.",
+    "createdDone": "I copied it",
+    "columns": {
+      "id": "Identifier",
+      "active": "Active",
+      "createdAt": "Created at",
+      "lastUsedAt": "Last used",
+      "actions": "Actions"
+    }
+  },
+  "smtpConfigurations": {
+    "title": "SMTP configurations",
+    "new": "New configuration",
+    "newTitle": "New SMTP configuration",
+    "editTitle": "Edit SMTP configuration",
+    "columns": {
+      "name": "Name",
+      "fromEmail": "Sender e-mail",
+      "server": "Server",
+      "active": "Status",
+      "updatedAt": "Updated at"
+    },
+    "form": {
+      "name": "Name",
+      "description": "Description",
+      "fromName": "Sender name",
+      "fromEmail": "Sender e-mail",
+      "host": "Server (host)",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "passwordHelp": "Leave blank to keep the current password.",
+      "active": "Configuration active"
+    },
+    "verify": {
+      "button": "Test connection",
+      "verifying": "Testing...",
+      "ok": "Connection to the SMTP server verified.",
+      "failed": "Verification failed: {{detail}}"
+    },
+    "errors": {
+      "genericError": "Could not save. Try again.",
+      "verification": "The connection to the SMTP server failed and nothing was saved. Detail: {{detail}}",
+      "loadFailed": "Could not load the SMTP configurations.",
+      "notFound": "SMTP configuration not found."
+    }
+  },
+  "smtpMessages": {
+    "title": "SMTP messages",
+    "new": "New message",
+    "newTitle": "New message",
+    "detailTitle": "Message",
+    "chooseProject": "Choose a project to see its messages.",
+    "status": {
+      "PENDING": "Pending",
+      "SENT": "Sent",
+      "FAILED": "Failed"
+    },
+    "columns": {
+      "recipient": "Recipient",
+      "subject": "Subject",
+      "status": "Status",
+      "scheduledAt": "Scheduled for",
+      "createdAt": "Created at"
+    },
+    "form": {
+      "configuration": "SMTP configuration",
+      "noConfigurations": "This project has no active SMTP configurations.",
+      "recipient": "Recipient",
+      "subject": "Subject",
+      "html": "Content (HTML)",
+      "scheduledAt": "Schedule for",
+      "scheduledAtHelp": "Optional. If blank, the message is sent as soon as possible.",
+      "send": "Send",
+      "sending": "Sending..."
+    },
+    "detail": {
+      "configuration": "SMTP configuration",
+      "content": "Content",
+      "attempts": "Delivery attempts",
+      "noAttempts": "No delivery attempts so far.",
+      "attemptDate": "Date",
+      "attemptResult": "Result",
+      "attemptError": "Error",
+      "success": "Success",
+      "failure": "Failure",
+      "delete": "Delete message",
+      "confirmDeleteTitle": "Delete this message?",
+      "confirmDeleteMessage": "The message and its attempt history will be removed. This action cannot be undone."
+    },
+    "errors": {
+      "loadFailed": "Could not load the messages.",
+      "notFound": "Message not found.",
+      "genericError": "Could not create the message. Try again.",
+      "attemptsFailed": "Could not load the attempts.",
+      "deleteFailed": "Could not delete the message."
     }
   }
 }

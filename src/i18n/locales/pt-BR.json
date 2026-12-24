@@ -8,7 +8,9 @@
     "breadcrumbs": "Navegação",
     "menu": "Menu",
     "users": "Usuários",
-    "projects": "Projetos"
+    "projects": "Projetos",
+    "smtpConfigurations": "Configurações SMTP",
+    "smtpMessages": "Mensagens SMTP"
   },
   "login": {
     "title": "Entrar",
@@ -34,7 +36,15 @@
   "common": {
     "loading": "Carregando...",
     "newBreadcrumb": "Novo",
-    "editBreadcrumb": "Editar"
+    "editBreadcrumb": "Editar",
+    "detailBreadcrumb": "Detalhe",
+    "project": "Projeto",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "save": "Salvar",
+    "saving": "Salvando...",
+    "cancel": "Cancelar",
+    "back": "Voltar"
   },
   "users": {
     "title": "Usuários",
@@ -95,6 +105,125 @@
       "genericError": "Não foi possível salvar. Tente novamente.",
       "loadFailed": "Não foi possível carregar os projetos.",
       "notFound": "Projeto não encontrado."
+    },
+    "delete": {
+      "title": "Excluir projeto",
+      "description": "A exclusão é permanente. Projetos com tokens ou configurações SMTP vinculados não podem ser excluídos.",
+      "button": "Excluir projeto",
+      "confirmTitle": "Excluir este projeto?",
+      "confirmMessage": "Esta ação não pode ser desfeita.",
+      "failed": "Não foi possível excluir o projeto. Ele provavelmente ainda tem tokens, configurações SMTP ou mensagens vinculados."
+    }
+  },
+  "tokens": {
+    "title": "Tokens de acesso",
+    "description": "Usados pelo sistema do cliente para enviar mensagens pela API deste projeto.",
+    "generate": "Gerar token",
+    "empty": "Este projeto ainda não tem tokens.",
+    "never": "Nunca",
+    "delete": "Excluir token",
+    "copy": "Copiar token",
+    "loadFailed": "Não foi possível carregar os tokens.",
+    "actionFailed": "Não foi possível concluir a ação. Tente novamente.",
+    "confirmDeleteTitle": "Excluir este token?",
+    "confirmDeleteMessage": "Quem usa este token deixará de conseguir enviar mensagens.",
+    "createdTitle": "Token gerado",
+    "createdWarning": "Copie o token agora. Ele não será exibido novamente.",
+    "createdDone": "Já copiei",
+    "columns": {
+      "id": "Identificador",
+      "active": "Ativo",
+      "createdAt": "Criado em",
+      "lastUsedAt": "Último uso",
+      "actions": "Ações"
+    }
+  },
+  "smtpConfigurations": {
+    "title": "Configurações SMTP",
+    "new": "Nova configuração",
+    "newTitle": "Nova configuração SMTP",
+    "editTitle": "Editar configuração SMTP",
+    "columns": {
+      "name": "Nome",
+      "fromEmail": "E-mail do remetente",
+      "server": "Servidor",
+      "active": "Status",
+      "updatedAt": "Atualizado em"
+    },
+    "form": {
+      "name": "Nome",
+      "description": "Descrição",
+      "fromName": "Nome do remetente",
+      "fromEmail": "E-mail do remetente",
+      "host": "Servidor (host)",
+      "port": "Porta",
+      "username": "Usuário",
+      "password": "Senha",
+      "passwordHelp": "Deixe em branco para manter a senha atual.",
+      "active": "Configuração ativa"
+    },
+    "verify": {
+      "button": "Testar conexão",
+      "verifying": "Testando...",
+      "ok": "Conexão com o servidor SMTP verificada.",
+      "failed": "Falha na verificação: {{detail}}"
+    },
+    "errors": {
+      "genericError": "Não foi possível salvar. Tente novamente.",
+      "verification": "A conexão com o servidor SMTP falhou e nada foi salvo. Detalhe: {{detail}}",
+      "loadFailed": "Não foi possível carregar as configurações SMTP.",
+      "notFound": "Configuração SMTP não encontrada."
+    }
+  },
+  "smtpMessages": {
+    "title": "Mensagens SMTP",
+    "new": "Nova mensagem",
+    "newTitle": "Nova mensagem",
+    "detailTitle": "Mensagem",
+    "chooseProject": "Escolha um projeto para ver as mensagens dele.",
+    "status": {
+      "PENDING": "Pendente",
+      "SENT": "Enviada",
+      "FAILED": "Falhou"
+    },
+    "columns": {
+      "recipient": "Destinatário",
+      "subject": "Assunto",
+      "status": "Status",
+      "scheduledAt": "Agendada para",
+      "createdAt": "Criada em"
+    },
+    "form": {
+      "configuration": "Configuração SMTP",
+      "noConfigurations": "Este projeto não tem configurações SMTP ativas.",
+      "recipient": "Destinatário",
+      "subject": "Assunto",
+      "html": "Conteúdo (HTML)",
+      "scheduledAt": "Agendar para",
+      "scheduledAtHelp": "Opcional. Em branco, a mensagem é enviada assim que possível.",
+      "send": "Enviar",
+      "sending": "Enviando..."
+    },
+    "detail": {
+      "configuration": "Configuração SMTP",
+      "content": "Conteúdo",
+      "attempts": "Tentativas de envio",
+      "noAttempts": "Nenhuma tentativa de envio até agora.",
+      "attemptDate": "Data",
+      "attemptResult": "Resultado",
+      "attemptError": "Erro",
+      "success": "Sucesso",
+      "failure": "Falha",
+      "delete": "Excluir mensagem",
+      "confirmDeleteTitle": "Excluir esta mensagem?",
+      "confirmDeleteMessage": "A mensagem e o histórico de tentativas serão removidos. Esta ação não pode ser desfeita."
+    },
+    "errors": {
+      "loadFailed": "Não foi possível carregar as mensagens.",
+      "notFound": "Mensagem não encontrada.",
+      "genericError": "Não foi possível criar a mensagem. Tente novamente.",
+      "attemptsFailed": "Não foi possível carregar as tentativas.",
+      "deleteFailed": "Não foi possível excluir a mensagem."
     }
   }
 }

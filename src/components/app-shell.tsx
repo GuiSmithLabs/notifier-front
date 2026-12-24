@@ -14,6 +14,8 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import DashboardIcon from "@mui/icons-material/Dashboard";
+import DnsIcon from "@mui/icons-material/Dns";
+import EmailIcon from "@mui/icons-material/Email";
 import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import FolderOpenIcon from "@mui/icons-material/FolderOpen";
@@ -31,6 +33,8 @@ const SIDEBAR_WIDTH = 232;
 const NAV_ITEMS = [
   { href: ROUTES.dashboard, labelKey: "nav.dashboard", Icon: DashboardIcon },
   { href: ROUTES.projects, labelKey: "nav.projects", Icon: FolderOpenIcon },
+  { href: ROUTES.smtpConfigurations, labelKey: "nav.smtpConfigurations", Icon: DnsIcon },
+  { href: ROUTES.smtpMessages(), labelKey: "nav.smtpMessages", Icon: EmailIcon },
   { href: ROUTES.users, labelKey: "nav.users", Icon: PeopleIcon },
 ];
 

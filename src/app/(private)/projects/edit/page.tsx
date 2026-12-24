@@ -6,7 +6,9 @@ import Alert from "@mui/material/Alert";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
+import { ProjectDelete } from "@/components/project-delete";
 import { ProjectForm } from "@/components/project-form";
+import { ProjectTokens } from "@/components/project-tokens";
 import { useProject } from "@/hooks/use-project";
 
 // A rota é estática: o id vem por query string (/projects/edit/?id=...)
@@ -28,6 +30,8 @@ function EditProject() {
         {t("projects.editTitle")}
       </Typography>
       <ProjectForm project={project} />
+      <ProjectTokens projectId={project.id} />
+      <ProjectDelete projectId={project.id} />
     </>
   );
 }

@@ -25,4 +25,6 @@ export const projectClient = {
     request<Project>("/v1/projects", { method: "POST", body: input }),
   update: (id: string, input: UpdateProjectInput) =>
     request<Project>(`/v1/projects/${encodeURIComponent(id)}`, { method: "PATCH", body: input }),
+  remove: (id: string) =>
+    request<void>(`/v1/projects/${encodeURIComponent(id)}`, { method: "DELETE" }),
 };
