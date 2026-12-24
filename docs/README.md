@@ -4,7 +4,7 @@ Decisions and conventions for `notifier-web`.
 
 ## Rules
 
-- **Static only.** Production uses `output: "export"` (see `next.config.ts`); the build fails if a page needs a server. No SSR, route handlers, middleware, `cookies()`/`headers()` or dynamic segments (`[id]`). Detail/edit screens use query strings (e.g. `/projects/detail/?id=...`).
+- **Static only.** Production uses `output: "export"` (see `next.config.ts`); the build fails if a page needs a server. No SSR, route handlers, middleware, `cookies()`/`headers()` or dynamic segments (`[id]`). Detail/edit screens use query strings (e.g. `/projects/edit/?id=...`).
 - **`src/app` holds only route files** (`page`, `layout`, ...). Anything else there becomes a route that renders nothing. `npm run check:routes` (part of `npm run build`) fails otherwise. Components, hooks, clients and helpers live in `src/components`, `src/hooks`, `src/clients` and `src/lib`.
 - **No API calls in pages/components.** Pages use hooks (`src/hooks`), hooks use clients (`src/clients`), clients use `http-client.ts`.
 - **Auth.** The JWT lives in an HttpOnly cookie set by the API on login. The front never reads it; `AuthGate` confirms the session through `GET /v1/auth/me` and redirects to `/login/` on 401.

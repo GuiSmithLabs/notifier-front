@@ -1,0 +1,32 @@
+services:
+  notifier-web:
+    image: guismith/notifier-web:latest
+    container_name: notifier-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT}:80"
+    environment:
+      # Destino do /api dentro do container; em produção o proxy do servidor já faz esse roteamento
+      API_UPSTREAM: ${API_URL}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  notifier-web-dev:
+    image: node:24-bookworm
+    container_name: notifier-web-dev
+    # Usuário uid 1000 da imagem node; evita arquivos gerados no volume com dono root (assume host com uid 1000)
+    user: node
+    working_dir: /app
+    ports:
+      - "${WEB_PORT}:3000"
+    volumes:
+      - .:/app
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: 1
+      # O dev server do Next encaminha /api para a API
+      API_PROXY_TARGET: ${API_URL}
+      WATCHPACK_POLLING: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: npm run dev
