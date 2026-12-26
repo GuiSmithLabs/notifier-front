@@ -44,7 +44,10 @@
     "save": "Save",
     "saving": "Saving...",
     "cancel": "Cancel",
-    "back": "Back"
+    "back": "Back",
+    "refresh": "Refresh",
+    "columns": "Columns",
+    "filters": "Filters"
   },
   "users": {
     "title": "Users",

@@ -12,7 +12,8 @@ import { useSmtpMessage } from "@/hooks/use-smtp-message";
 // A rota é estática: o id vem por query string (/smtp-messages/detail/?id=...)
 function SmtpMessageContent() {
   const { t } = useTranslation();
-  const { message, state, attempts, attemptsFailed } = useSmtpMessage(useSearchParams().get("id"));
+  const { message, state, attempts, attemptsFailed, refreshing, refreshFailed, reload } =
+    useSmtpMessage(useSearchParams().get("id"));
 
   if (state === "loading") return <CircularProgress aria-label={t("common.loading")} />;
   if (state !== "ready" || !message) {
@@ -29,7 +30,18 @@ function SmtpMessageContent() {
       <Typography variant="h4" component="h1" gutterBottom>
         {t("smtpMessages.detailTitle")}
       </Typography>
-      <SmtpMessageDetail message={message} attempts={attempts} attemptsFailed={attemptsFailed} />
+      {refreshFailed && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {t("smtpMessages.errors.loadFailed")}
+        </Alert>
+      )}
+      <SmtpMessageDetail
+        message={message}
+        attempts={attempts}
+        attemptsFailed={attemptsFailed}
+        refreshing={refreshing}
+        onRefresh={reload}
+      />
     </>
   );
 }

@@ -20,15 +20,24 @@ import { useDeleteSmtpMessage } from "@/hooks/use-delete-smtp-message";
 import { useSmtpConfiguration } from "@/hooks/use-smtp-configuration";
 import { ROUTES } from "@/lib/routes";
 import { ConfirmDialog } from "./confirm-dialog";
+import { RefreshButton } from "./refresh-button";
 import { SmtpMessageStatusChip } from "./smtp-message-status-chip";
 
 interface SmtpMessageDetailProps {
   message: SmtpMessage;
   attempts: SmtpMessageAttempt[];
   attemptsFailed: boolean;
+  refreshing: boolean;
+  onRefresh: () => void;
 }
 
-export function SmtpMessageDetail({ message, attempts, attemptsFailed }: SmtpMessageDetailProps) {
+export function SmtpMessageDetail({
+  message,
+  attempts,
+  attemptsFailed,
+  refreshing,
+  onRefresh,
+}: SmtpMessageDetailProps) {
   const { t } = useTranslation();
   const dateTime = useDateTimeFormat();
   // A mensagem só guarda a configuração; é ela que diz de qual projeto a mensagem é
@@ -101,13 +110,21 @@ export function SmtpMessageDetail({ message, attempts, attemptsFailed }: SmtpMes
       </Paper>
 
       <Paper sx={{ p: { xs: 2, sm: 3 }, mb: 3 }}>
-        <Typography variant="h6" component="h2" gutterBottom>
-          {t("smtpMessages.detail.attempts")}
-        </Typography>
-        {attemptsFailed ? (
-          <Alert severity="error">{t("smtpMessages.errors.attemptsFailed")}</Alert>
-        ) : attempts.length === 0 ? (
-          <Typography color="text.secondary">{t("smtpMessages.detail.noAttempts")}</Typography>
+        <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2, mb: 1 }}>
+          <Typography variant="h6" component="h2">
+            {t("smtpMessages.detail.attempts")}
+          </Typography>
+          <RefreshButton onRefresh={onRefresh} loading={refreshing} />
+        </Box>
+        {attemptsFailed && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {t("smtpMessages.errors.attemptsFailed")}
+          </Alert>
+        )}
+        {attempts.length === 0 ? (
+          !attemptsFailed && (
+            <Typography color="text.secondary">{t("smtpMessages.detail.noAttempts")}</Typography>
+          )
         ) : (
           <TableContainer>
             <Table size="small">

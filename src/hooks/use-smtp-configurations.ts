@@ -6,6 +6,6 @@ import { useList } from "./use-list";
 const load = () => smtpConfigurationClient.listAll();
 
 export function useSmtpConfigurations() {
-  const { items, loading, failed } = useList(load);
-  return { configurations: items, loading, failed };
+  const { items, loading, failed, refreshing, reload } = useList(load);
+  return { configurations: items, loading, failed, refreshing, reload };
 }

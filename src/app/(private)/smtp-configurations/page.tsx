@@ -13,8 +13,13 @@ import { ROUTES } from "@/lib/routes";
 
 export default function SmtpConfigurationsPage() {
   const { t } = useTranslation();
-  const { configurations, loading, failed } = useSmtpConfigurations();
-  const { projects } = useProjects();
+  const { configurations, loading, failed, refreshing, reload } = useSmtpConfigurations();
+  const { projects, refreshing: refreshingProjects, reload: reloadProjects } = useProjects();
+  // A tabela mostra o nome do projeto, então a atualização busca as duas listas
+  const refresh = () => {
+    reload();
+    reloadProjects();
+  };
 
   return (
     <>
@@ -45,6 +50,8 @@ export default function SmtpConfigurationsPage() {
         projects={projects}
         loading={loading}
         failed={failed}
+        refreshing={refreshing || refreshingProjects}
+        onRefresh={refresh}
       />
     </>
   );

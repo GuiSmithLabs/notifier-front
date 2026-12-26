@@ -21,7 +21,7 @@ function SmtpMessagesContent() {
   const router = useRouter();
   const projectId = useSearchParams().get("projectId");
   const { projects, loading: loadingProjects } = useProjects();
-  const { messages, loading, failed } = useSmtpMessages(projectId);
+  const { messages, loading, failed, refreshing, reload } = useSmtpMessages(projectId);
 
   return (
     <>
@@ -56,7 +56,13 @@ function SmtpMessagesContent() {
         />
       </Box>
       {projectId ? (
-        <SmtpMessagesGrid messages={messages} loading={loading} failed={failed} />
+        <SmtpMessagesGrid
+          messages={messages}
+          loading={loading}
+          failed={failed}
+          refreshing={refreshing}
+          onRefresh={reload}
+        />
       ) : (
         <Alert severity="info">{t("smtpMessages.chooseProject")}</Alert>
       )}

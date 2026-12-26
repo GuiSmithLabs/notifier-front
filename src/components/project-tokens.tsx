@@ -27,6 +27,7 @@ import type { Token } from "@/clients/token-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format";
 import { useProjectTokens } from "@/hooks/use-project-tokens";
 import { ConfirmDialog } from "./confirm-dialog";
+import { RefreshButton } from "./refresh-button";
 
 // Tokens de projeto: credenciais que o sistema do cliente usa para enviar mensagens pela API
 export function ProjectTokens({ projectId }: { projectId: string }) {
@@ -43,15 +44,18 @@ export function ProjectTokens({ projectId }: { projectId: string }) {
         <Typography variant="h6" component="h2">
           {t("tokens.title")}
         </Typography>
-        <Button
-          variant="contained"
-          size="small"
-          startIcon={<AddIcon />}
-          onClick={() => void tokens.create()}
-          disabled={tokens.busy}
-        >
-          {t("tokens.generate")}
-        </Button>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <RefreshButton onRefresh={tokens.refresh} loading={tokens.loading || tokens.refreshing} />
+          <Button
+            variant="contained"
+            size="small"
+            startIcon={<AddIcon />}
+            onClick={() => void tokens.create()}
+            disabled={tokens.busy}
+          >
+            {t("tokens.generate")}
+          </Button>
+        </Box>
       </Box>
       <Typography color="text.secondary" sx={{ mb: 2 }}>
         {t("tokens.description")}

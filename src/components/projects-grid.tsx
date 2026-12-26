@@ -9,15 +9,24 @@ import Chip from "@mui/material/Chip";
 import { useTranslation } from "react-i18next";
 import type { Project } from "@/clients/project-client";
 import { ROUTES } from "@/lib/routes";
+import { GridToolbarControls } from "./grid-toolbar-controls";
 
 interface ProjectsGridProps {
   projects: Project[];
   loading: boolean;
   failed: boolean;
+  refreshing: boolean;
+  onRefresh: () => void;
 }
 
 // Ordenação, filtros e paginação rodam no navegador sobre a lista completa
-export function ProjectsGrid({ projects, loading, failed }: ProjectsGridProps) {
+export function ProjectsGrid({
+  projects,
+  loading,
+  failed,
+  refreshing,
+  onRefresh,
+}: ProjectsGridProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const dateTime = useMemo(
@@ -68,22 +77,28 @@ export function ProjectsGrid({ projects, loading, failed }: ProjectsGridProps) {
     [t, dateTime],
   );
 
-  if (failed) return <Alert severity="error">{t("projects.errors.loadFailed")}</Alert>;
-
   return (
-    <DataGrid
-      rows={projects}
-      columns={columns}
-      loading={loading}
-      showToolbar
-      disableRowSelectionOnClick
-      onRowClick={({ id }) => router.push(ROUTES.editProject(String(id)))}
-      pageSizeOptions={[10, 25, 50, 100]}
-      initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
-      localeText={
-        (i18n.language === "en-US" ? enUS : ptBR).components.MuiDataGrid.defaultProps.localeText
-      }
-      sx={{ "& .MuiDataGrid-row": { cursor: "pointer" }, minHeight: 320 }}
-    />
+    <>
+      {failed && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {t("projects.errors.loadFailed")}
+        </Alert>
+      )}
+      <DataGrid
+        rows={projects}
+        columns={columns}
+        loading={loading || refreshing}
+        showToolbar
+        slotProps={{ toolbar: { mainControls: <GridToolbarControls onRefresh={onRefresh} /> } }}
+        disableRowSelectionOnClick
+        onRowClick={({ id }) => router.push(ROUTES.editProject(String(id)))}
+        pageSizeOptions={[10, 25, 50, 100]}
+        initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+        localeText={
+          (i18n.language === "en-US" ? enUS : ptBR).components.MuiDataGrid.defaultProps.localeText
+        }
+        sx={{ "& .MuiDataGrid-row": { cursor: "pointer" }, minHeight: 320 }}
+      />
+    </>
   );
 }

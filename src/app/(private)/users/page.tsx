@@ -12,7 +12,7 @@ import { ROUTES } from "@/lib/routes";
 
 export default function UsersPage() {
   const { t } = useTranslation();
-  const { users, loading, failed } = useUsers();
+  const { users, loading, failed, refreshing, reload } = useUsers();
 
   return (
     <>
@@ -38,7 +38,13 @@ export default function UsersPage() {
           {t("users.new")}
         </Button>
       </Box>
-      <UsersGrid users={users} loading={loading} failed={failed} />
+      <UsersGrid
+        users={users}
+        loading={loading}
+        failed={failed}
+        refreshing={refreshing}
+        onRefresh={reload}
+      />
     </>
   );
 }

@@ -6,7 +6,7 @@ import { useList } from "./use-list";
 
 export function useProjectTokens(projectId: string) {
   const load = useCallback(() => tokenClient.listAll(projectId), [projectId]);
-  const { items: tokens, loading, failed, reload } = useList(load);
+  const { items: tokens, loading, failed, refreshing, reload } = useList(load);
   const [busy, setBusy] = useState(false);
   const [actionFailed, setActionFailed] = useState(false);
   // Único momento em que o token em texto puro existe no navegador
@@ -32,6 +32,12 @@ export function useProjectTokens(projectId: string) {
     tokens,
     loading,
     failed,
+    refreshing,
+    // Atualizar também dispensa o aviso de uma ação anterior que falhou
+    refresh: () => {
+      setActionFailed(false);
+      reload();
+    },
     busy,
     actionFailed,
     created,

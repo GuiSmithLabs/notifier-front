@@ -11,12 +11,15 @@ import type { Project } from "@/clients/project-client";
 import type { SmtpConfiguration } from "@/clients/smtp-configuration-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format";
 import { ROUTES } from "@/lib/routes";
+import { GridToolbarControls } from "./grid-toolbar-controls";
 
 interface SmtpConfigurationsGridProps {
   configurations: SmtpConfiguration[];
   projects: Project[];
   loading: boolean;
   failed: boolean;
+  refreshing: boolean;
+  onRefresh: () => void;
 }
 
 export function SmtpConfigurationsGrid({
@@ -24,6 +27,8 @@ export function SmtpConfigurationsGrid({
   projects,
   loading,
   failed,
+  refreshing,
+  onRefresh,
 }: SmtpConfigurationsGridProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -82,22 +87,28 @@ export function SmtpConfigurationsGrid({
     [t, dateTime, projectNames],
   );
 
-  if (failed) return <Alert severity="error">{t("smtpConfigurations.errors.loadFailed")}</Alert>;
-
   return (
-    <DataGrid
-      rows={configurations}
-      columns={columns}
-      loading={loading}
-      showToolbar
-      disableRowSelectionOnClick
-      onRowClick={({ id }) => router.push(ROUTES.editSmtpConfiguration(String(id)))}
-      pageSizeOptions={[10, 25, 50, 100]}
-      initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
-      localeText={
-        (i18n.language === "en-US" ? enUS : ptBR).components.MuiDataGrid.defaultProps.localeText
-      }
-      sx={{ "& .MuiDataGrid-row": { cursor: "pointer" }, minHeight: 320 }}
-    />
+    <>
+      {failed && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {t("smtpConfigurations.errors.loadFailed")}
+        </Alert>
+      )}
+      <DataGrid
+        rows={configurations}
+        columns={columns}
+        loading={loading || refreshing}
+        showToolbar
+        slotProps={{ toolbar: { mainControls: <GridToolbarControls onRefresh={onRefresh} /> } }}
+        disableRowSelectionOnClick
+        onRowClick={({ id }) => router.push(ROUTES.editSmtpConfiguration(String(id)))}
+        pageSizeOptions={[10, 25, 50, 100]}
+        initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+        localeText={
+          (i18n.language === "en-US" ? enUS : ptBR).components.MuiDataGrid.defaultProps.localeText
+        }
+        sx={{ "& .MuiDataGrid-row": { cursor: "pointer" }, minHeight: 320 }}
+      />
+    </>
   );
 }

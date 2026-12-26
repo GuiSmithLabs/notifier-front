@@ -9,15 +9,24 @@ import { useTranslation } from "react-i18next";
 import type { SmtpMessage } from "@/clients/smtp-message-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format";
 import { ROUTES } from "@/lib/routes";
+import { GridToolbarControls } from "./grid-toolbar-controls";
 import { SmtpMessageStatusChip } from "./smtp-message-status-chip";
 
 interface SmtpMessagesGridProps {
   messages: SmtpMessage[];
   loading: boolean;
   failed: boolean;
+  refreshing: boolean;
+  onRefresh: () => void;
 }
 
-export function SmtpMessagesGrid({ messages, loading, failed }: SmtpMessagesGridProps) {
+export function SmtpMessagesGrid({
+  messages,
+  loading,
+  failed,
+  refreshing,
+  onRefresh,
+}: SmtpMessagesGridProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const dateTime = useDateTimeFormat();
@@ -60,22 +69,28 @@ export function SmtpMessagesGrid({ messages, loading, failed }: SmtpMessagesGrid
     [t, dateTime],
   );
 
-  if (failed) return <Alert severity="error">{t("smtpMessages.errors.loadFailed")}</Alert>;
-
   return (
-    <DataGrid
-      rows={messages}
-      columns={columns}
-      loading={loading}
-      showToolbar
-      disableRowSelectionOnClick
-      onRowClick={({ id }) => router.push(ROUTES.smtpMessage(String(id)))}
-      pageSizeOptions={[10, 25, 50, 100]}
-      initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
-      localeText={
-        (i18n.language === "en-US" ? enUS : ptBR).components.MuiDataGrid.defaultProps.localeText
-      }
-      sx={{ "& .MuiDataGrid-row": { cursor: "pointer" }, minHeight: 320 }}
-    />
+    <>
+      {failed && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {t("smtpMessages.errors.loadFailed")}
+        </Alert>
+      )}
+      <DataGrid
+        rows={messages}
+        columns={columns}
+        loading={loading || refreshing}
+        showToolbar
+        slotProps={{ toolbar: { mainControls: <GridToolbarControls onRefresh={onRefresh} /> } }}
+        disableRowSelectionOnClick
+        onRowClick={({ id }) => router.push(ROUTES.smtpMessage(String(id)))}
+        pageSizeOptions={[10, 25, 50, 100]}
+        initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+        localeText={
+          (i18n.language === "en-US" ? enUS : ptBR).components.MuiDataGrid.defaultProps.localeText
+        }
+        sx={{ "& .MuiDataGrid-row": { cursor: "pointer" }, minHeight: 320 }}
+      />
+    </>
   );
 }

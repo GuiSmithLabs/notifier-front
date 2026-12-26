@@ -12,7 +12,7 @@ import { ROUTES } from "@/lib/routes";
 
 export default function ProjectsPage() {
   const { t } = useTranslation();
-  const { projects, loading, failed } = useProjects();
+  const { projects, loading, failed, refreshing, reload } = useProjects();
 
   return (
     <>
@@ -38,7 +38,13 @@ export default function ProjectsPage() {
           {t("projects.new")}
         </Button>
       </Box>
-      <ProjectsGrid projects={projects} loading={loading} failed={failed} />
+      <ProjectsGrid
+        projects={projects}
+        loading={loading}
+        failed={failed}
+        refreshing={refreshing}
+        onRefresh={reload}
+      />
     </>
   );
 }
