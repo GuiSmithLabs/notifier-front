@@ -1,7 +1,7 @@
 import { fetchAllPages } from "./fetch-all-pages";
 import { request } from "./http-client";
 
-export type SmtpMessageStatus = "PENDING" | "SENT" | "FAILED";
+export type SmtpMessageStatus = "PENDING" | "PROCESSING" | "SENT" | "FAILED";
 
 export interface SmtpMessage {
   id: string;

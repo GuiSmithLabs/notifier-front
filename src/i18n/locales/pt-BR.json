@@ -186,6 +186,7 @@
     "chooseProject": "Escolha um projeto para ver as mensagens dele.",
     "status": {
       "PENDING": "Pendente",
+      "PROCESSING": "Processando",
       "SENT": "Enviada",
       "FAILED": "Falhou"
     },

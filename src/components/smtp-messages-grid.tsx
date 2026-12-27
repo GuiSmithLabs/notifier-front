@@ -44,7 +44,7 @@ export function SmtpMessagesGrid({
         field: "status",
         headerName: t("smtpMessages.columns.status"),
         type: "singleSelect",
-        valueOptions: ["PENDING", "SENT", "FAILED"],
+        valueOptions: ["PENDING", "PROCESSING", "SENT", "FAILED"],
         getOptionLabel: (option) => t(`smtpMessages.status.${String(option)}`),
         width: 140,
         renderCell: ({ value }) => <SmtpMessageStatusChip status={value} />,
