@@ -43,5 +43,4 @@ export const smtpMessageClient = {
   attempts: (id: string) => fetchAllPages<SmtpMessageAttempt>(`${byId(id)}/attempts`),
   create: (input: CreateSmtpMessageInput) =>
     request<SmtpMessage>(BASE, { method: "POST", body: input }),
-  remove: (id: string) => request<void>(byId(id), { method: "DELETE" }),
 };

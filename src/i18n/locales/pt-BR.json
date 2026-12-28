@@ -217,17 +217,13 @@
       "attemptResult": "Resultado",
       "attemptError": "Erro",
       "success": "Sucesso",
-      "failure": "Falha",
-      "delete": "Excluir mensagem",
-      "confirmDeleteTitle": "Excluir esta mensagem?",
-      "confirmDeleteMessage": "A mensagem e o histórico de tentativas serão removidos. Esta ação não pode ser desfeita."
+      "failure": "Falha"
     },
     "errors": {
       "loadFailed": "Não foi possível carregar as mensagens.",
       "notFound": "Mensagem não encontrada.",
       "genericError": "Não foi possível criar a mensagem. Tente novamente.",
-      "attemptsFailed": "Não foi possível carregar as tentativas.",
-      "deleteFailed": "Não foi possível excluir a mensagem."
+      "attemptsFailed": "Não foi possível carregar as tentativas."
     }
   }
 }

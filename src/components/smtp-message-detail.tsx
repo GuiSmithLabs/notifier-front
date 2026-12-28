@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import NextLink from "next/link";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -16,10 +16,8 @@ import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import type { SmtpMessage, SmtpMessageAttempt } from "@/clients/smtp-message-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format";
-import { useDeleteSmtpMessage } from "@/hooks/use-delete-smtp-message";
 import { useSmtpConfiguration } from "@/hooks/use-smtp-configuration";
 import { ROUTES } from "@/lib/routes";
-import { ConfirmDialog } from "./confirm-dialog";
 import { RefreshButton } from "./refresh-button";
 import { SmtpMessageStatusChip } from "./smtp-message-status-chip";
 
@@ -44,8 +42,6 @@ export function SmtpMessageDetail({
   const { configuration, state: configurationState } = useSmtpConfiguration(
     message.configurationId,
   );
-  const { remove, deleting, failed } = useDeleteSmtpMessage(message.id, configuration?.projectId);
-  const [confirming, setConfirming] = useState(false);
 
   const fields: [string, ReactNode][] = [
     [t("smtpMessages.columns.recipient"), message.recipient],
@@ -155,37 +151,13 @@ export function SmtpMessageDetail({
         )}
       </Paper>
 
-      {failed && (
-        <Alert severity="error" sx={{ mb: 2 }}>
-          {t("smtpMessages.errors.deleteFailed")}
-        </Alert>
-      )}
-      <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
-        <Button
-          component={NextLink}
-          href={ROUTES.smtpMessages(configuration?.projectId)}
-          color="inherit"
-        >
-          {t("common.back")}
-        </Button>
-        <Button
-          color="error"
-          variant="outlined"
-          onClick={() => setConfirming(true)}
-          disabled={deleting}
-        >
-          {t("smtpMessages.detail.delete")}
-        </Button>
-      </Box>
-      <ConfirmDialog
-        open={confirming}
-        title={t("smtpMessages.detail.confirmDeleteTitle")}
-        message={t("smtpMessages.detail.confirmDeleteMessage")}
-        confirmLabel={t("smtpMessages.detail.delete")}
-        busy={deleting}
-        onConfirm={() => void remove().then(() => setConfirming(false))}
-        onClose={() => setConfirming(false)}
-      />
+      <Button
+        component={NextLink}
+        href={ROUTES.smtpMessages(configuration?.projectId)}
+        color="inherit"
+      >
+        {t("common.back")}
+      </Button>
     </>
   );
 }

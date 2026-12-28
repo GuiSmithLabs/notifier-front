@@ -217,17 +217,13 @@
       "attemptResult": "Result",
       "attemptError": "Error",
       "success": "Success",
-      "failure": "Failure",
-      "delete": "Delete message",
-      "confirmDeleteTitle": "Delete this message?",
-      "confirmDeleteMessage": "The message and its attempt history will be removed. This action cannot be undone."
+      "failure": "Failure"
     },
     "errors": {
       "loadFailed": "Could not load the messages.",
       "notFound": "Message not found.",
       "genericError": "Could not create the message. Try again.",
-      "attemptsFailed": "Could not load the attempts.",
-      "deleteFailed": "Could not delete the message."
+      "attemptsFailed": "Could not load the attempts."
     }
   }
 }

@@ -23,7 +23,7 @@ describe("smtpMessageClient", () => {
     );
   });
 
-  it("create sends POST with the input and remove sends DELETE", async () => {
+  it("create sends POST with the input", async () => {
     global.fetch = jest.fn().mockResolvedValue(respond({ id: "m1" }));
     const input = {
       projectId: "p1",
@@ -34,13 +34,10 @@ describe("smtpMessageClient", () => {
     };
 
     await smtpMessageClient.create(input);
-    await smtpMessageClient.remove("m1");
 
     const calls = (global.fetch as jest.Mock).mock.calls;
     expect(calls[0][1]).toEqual(
       expect.objectContaining({ method: "POST", body: JSON.stringify(input) }),
     );
-    expect(calls[1][0]).toBe("/api/v1/smtp-message/m1");
-    expect(calls[1][1]).toEqual(expect.objectContaining({ method: "DELETE" }));
   });
 });
