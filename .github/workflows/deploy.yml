@@ -1,0 +1,44 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Build da imagem
+        run: make build
+
+      - name: Push para o Docker Hub
+        run: make push
+
+      - name: Deploy na VPS
+        env:
+          VPS_SSH_PKEY: ${{ secrets.VPS_SSH_PKEY }}
+          VPS_USERNAME: ${{ vars.VPS_USERNAME }}
+          VPS_IP: ${{ vars.VPS_IP }}
+        run: |
+          install -m 700 -d ~/.ssh
+          # O OpenSSH rejeita a chave com CRLF ou sem quebra de linha no final
+          printf '%s\n' "$VPS_SSH_PKEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+            "$VPS_USERNAME@$VPS_IP" "${GITHUB_REPOSITORY#*/}"
