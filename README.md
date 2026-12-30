@@ -29,3 +29,7 @@ The browser always calls `/api/...` on the front's own origin. In dev, the Next 
 | `make down`                | Removes the containers                                                |
 
 Local checks (without Docker): `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`.
+
+## Third-party assets
+
+- `src/app/icon.png`: "bell ringing" from [Tabler Icons](https://tabler.io/icons), recolored. MIT license, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

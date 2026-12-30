@@ -20,7 +20,6 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import FolderOpenIcon from "@mui/icons-material/FolderOpen";
 import PeopleIcon from "@mui/icons-material/People";
-import NotificationsIcon from "@mui/icons-material/Notifications";
 import { useTranslation } from "react-i18next";
 import { useLogout } from "@/hooks/use-logout";
 import { useSession } from "@/hooks/use-session";
@@ -57,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const sidebar = (
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%", p: 2, gap: 2.5 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, px: 1 }}>
-        <NotificationsIcon color="primary" />
+        <Box component="img" src="/icon.png" alt="" sx={{ width: 24, height: 24 }} />
         <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
           {t("app.name")}
         </Typography>
