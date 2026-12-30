@@ -36,6 +36,19 @@ export function ProjectForm({ project }: { project?: Project }) {
           {t("projects.errors.genericError")}
         </Alert>
       )}
+      <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
+        <Button type="submit" variant="contained" disabled={saving}>
+          {saving ? t("projects.form.saving") : t("projects.form.save")}
+        </Button>
+        <Button component={NextLink} href={ROUTES.projects} color="inherit" disabled={saving}>
+          {t("projects.form.cancel")}
+        </Button>
+      </Box>
+      <FormControlLabel
+        control={<Switch checked={active} onChange={(event) => setActive(event.target.checked)} />}
+        label={t("projects.form.active")}
+        sx={{ display: "flex", mt: 1.5 }}
+      />
       <TextField
         label={t("projects.form.name")}
         value={name}
@@ -55,19 +68,6 @@ export function ProjectForm({ project }: { project?: Project }) {
         fullWidth
         margin="normal"
       />
-      <FormControlLabel
-        control={<Switch checked={active} onChange={(event) => setActive(event.target.checked)} />}
-        label={t("projects.form.active")}
-        sx={{ mt: 1 }}
-      />
-      <Box sx={{ display: "flex", gap: 1.5, mt: 2, flexWrap: "wrap" }}>
-        <Button type="submit" variant="contained" disabled={saving}>
-          {saving ? t("projects.form.saving") : t("projects.form.save")}
-        </Button>
-        <Button component={NextLink} href={ROUTES.projects} color="inherit" disabled={saving}>
-          {t("projects.form.cancel")}
-        </Button>
-      </Box>
     </Paper>
   );
 }

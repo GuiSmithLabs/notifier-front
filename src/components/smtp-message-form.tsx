@@ -55,6 +55,19 @@ function SmtpMessageFormContent() {
           {t("smtpMessages.errors.genericError")}
         </Alert>
       )}
+      <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
+        <Button type="submit" variant="contained" disabled={saving || !projectId}>
+          {saving ? t("smtpMessages.form.sending") : t("smtpMessages.form.send")}
+        </Button>
+        <Button
+          component={NextLink}
+          href={ROUTES.smtpMessages(projectId || undefined)}
+          color="inherit"
+          disabled={saving}
+        >
+          {t("common.cancel")}
+        </Button>
+      </Box>
       <ProjectSelect
         projects={projects}
         value={projectId}
@@ -125,19 +138,6 @@ function SmtpMessageFormContent() {
         fullWidth
         margin="normal"
       />
-      <Box sx={{ display: "flex", gap: 1.5, mt: 2, flexWrap: "wrap" }}>
-        <Button type="submit" variant="contained" disabled={saving || !projectId}>
-          {saving ? t("smtpMessages.form.sending") : t("smtpMessages.form.send")}
-        </Button>
-        <Button
-          component={NextLink}
-          href={ROUTES.smtpMessages(projectId || undefined)}
-          color="inherit"
-          disabled={saving}
-        >
-          {t("common.cancel")}
-        </Button>
-      </Box>
     </Paper>
   );
 }

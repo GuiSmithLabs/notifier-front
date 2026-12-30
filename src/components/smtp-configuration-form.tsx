@@ -76,6 +76,59 @@ export function SmtpConfigurationForm({ configuration }: { configuration?: SmtpC
           {t("smtpConfigurations.errors.genericError")}
         </Alert>
       )}
+      <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
+        <Button type="submit" variant="contained" disabled={saving || (!editing && !projectId)}>
+          {saving ? t("common.saving") : t("common.save")}
+        </Button>
+        <Button
+          component={NextLink}
+          href={ROUTES.smtpConfigurations}
+          color="inherit"
+          disabled={saving}
+        >
+          {t("common.cancel")}
+        </Button>
+        {editing && (
+          <>
+            {/* Testa o que está salvo, não o que está digitado */}
+            <Button
+              variant="outlined"
+              onClick={() => void verify().then(tests.reload)}
+              disabled={state.status === "verifying"}
+            >
+              {state.status === "verifying"
+                ? t("smtpConfigurations.verify.verifying")
+                : t("smtpConfigurations.verify.button")}
+            </Button>
+            {!tests.loading && !tests.failed && (
+              <ConnectionStatusChip
+                status={toConnectionStatus(configuration.updatedAt, tests.items[0] ?? null)}
+              />
+            )}
+          </>
+        )}
+      </Box>
+      {state.status === "ok" && (
+        <Alert severity="success" sx={{ mt: 2 }}>
+          {t("smtpConfigurations.verify.ok")}
+        </Alert>
+      )}
+      {state.status === "failed" && (
+        <Alert severity="error" sx={{ mt: 2 }}>
+          {state.error.kind === "verification"
+            ? t("smtpConfigurations.verify.failed", { detail: state.error.detail })
+            : t("smtpConfigurations.errors.genericError")}
+        </Alert>
+      )}
+      {editing && (
+        <FormControlLabel
+          control={
+            <Switch checked={active} onChange={(event) => setActive(event.target.checked)} />
+          }
+          label={t("smtpConfigurations.form.active")}
+          sx={{ display: "flex", mt: 1.5 }}
+        />
+      )}
       <ProjectSelect
         projects={projects}
         value={projectId}
@@ -99,59 +152,6 @@ export function SmtpConfigurationForm({ configuration }: { configuration?: SmtpC
         required: !editing,
         helperText: editing ? t("smtpConfigurations.form.passwordHelp") : undefined,
       })}
-      {editing && (
-        <FormControlLabel
-          control={
-            <Switch checked={active} onChange={(event) => setActive(event.target.checked)} />
-          }
-          label={t("smtpConfigurations.form.active")}
-          sx={{ mt: 1 }}
-        />
-      )}
-      <Box sx={{ display: "flex", gap: 1.5, mt: 2, flexWrap: "wrap" }}>
-        <Button type="submit" variant="contained" disabled={saving || (!editing && !projectId)}>
-          {saving ? t("common.saving") : t("common.save")}
-        </Button>
-        <Button
-          component={NextLink}
-          href={ROUTES.smtpConfigurations}
-          color="inherit"
-          disabled={saving}
-        >
-          {t("common.cancel")}
-        </Button>
-      </Box>
-      {editing && (
-        <Box sx={{ mt: 3, display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
-          {/* Testa o que está salvo, não o que está digitado */}
-          <Button
-            variant="outlined"
-            onClick={() => void verify().then(tests.reload)}
-            disabled={state.status === "verifying"}
-          >
-            {state.status === "verifying"
-              ? t("smtpConfigurations.verify.verifying")
-              : t("smtpConfigurations.verify.button")}
-          </Button>
-          {!tests.loading && !tests.failed && (
-            <ConnectionStatusChip
-              status={toConnectionStatus(configuration.updatedAt, tests.items[0] ?? null)}
-            />
-          )}
-        </Box>
-      )}
-      {state.status === "ok" && (
-        <Alert severity="success" sx={{ mt: 2 }}>
-          {t("smtpConfigurations.verify.ok")}
-        </Alert>
-      )}
-      {state.status === "failed" && (
-        <Alert severity="error" sx={{ mt: 2 }}>
-          {state.error.kind === "verification"
-            ? t("smtpConfigurations.verify.failed", { detail: state.error.detail })
-            : t("smtpConfigurations.errors.genericError")}
-        </Alert>
-      )}
       {editing && (
         <ConnectionTestHistory tests={tests.items} loading={tests.loading} failed={tests.failed} />
       )}

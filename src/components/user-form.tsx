@@ -34,6 +34,14 @@ export function UserForm({ user }: { user?: User }) {
           {t(`users.errors.${error}`)}
         </Alert>
       )}
+      <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
+        <Button type="submit" variant="contained" disabled={saving}>
+          {saving ? t("users.form.saving") : t("users.form.save")}
+        </Button>
+        <Button component={NextLink} href={ROUTES.users} color="inherit" disabled={saving}>
+          {t("users.form.cancel")}
+        </Button>
+      </Box>
       <TextField
         label={t("users.form.name")}
         value={name}
@@ -64,14 +72,6 @@ export function UserForm({ user }: { user?: User }) {
         fullWidth
         margin="normal"
       />
-      <Box sx={{ display: "flex", gap: 1.5, mt: 2, flexWrap: "wrap" }}>
-        <Button type="submit" variant="contained" disabled={saving}>
-          {saving ? t("users.form.saving") : t("users.form.save")}
-        </Button>
-        <Button component={NextLink} href={ROUTES.users} color="inherit" disabled={saving}>
-          {t("users.form.cancel")}
-        </Button>
-      </Box>
     </Paper>
   );
 }
