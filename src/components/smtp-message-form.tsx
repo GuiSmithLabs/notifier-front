@@ -10,11 +10,14 @@ import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
 import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { useProjects } from "@/hooks/use-projects";
 import { useSaveSmtpMessage } from "@/hooks/use-save-smtp-message";
 import { useSmtpConfigurations } from "@/hooks/use-smtp-configurations";
+import { isEmptyEmailHtml } from "@/lib/email-content";
 import { ROUTES } from "@/lib/routes";
+import { EmailEditor } from "./email-editor";
 import { ProjectSelect } from "./project-select";
 
 function SmtpMessageFormContent() {
@@ -35,8 +38,11 @@ function SmtpMessageFormContent() {
     [configurations, projectId],
   );
 
+  const emptyContent = isEmptyEmailHtml(html);
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
+    if (emptyContent) return;
     void save({
       projectId,
       configurationId,
@@ -56,7 +62,7 @@ function SmtpMessageFormContent() {
         </Alert>
       )}
       <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap" }}>
-        <Button type="submit" variant="contained" disabled={saving || !projectId}>
+        <Button type="submit" variant="contained" disabled={saving || !projectId || emptyContent}>
           {saving ? t("smtpMessages.form.sending") : t("smtpMessages.form.send")}
         </Button>
         <Button
@@ -117,17 +123,12 @@ function SmtpMessageFormContent() {
         fullWidth
         margin="normal"
       />
-      <TextField
-        label={t("smtpMessages.form.html")}
-        value={html}
-        onChange={(event) => setHtml(event.target.value)}
-        slotProps={{ htmlInput: { style: { fontFamily: "monospace" } } }}
-        multiline
-        minRows={6}
-        required
-        fullWidth
-        margin="normal"
-      />
+      <EmailEditor value={html} onChange={setHtml} />
+      {emptyContent && (
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+          {t("smtpMessages.form.emptyContent")}
+        </Typography>
+      )}
       <TextField
         label={t("smtpMessages.form.scheduledAt")}
         type="datetime-local"

@@ -220,7 +220,8 @@
       "noConfigurations": "Este projeto não tem configurações SMTP ativas.",
       "recipient": "Destinatário",
       "subject": "Assunto",
-      "html": "Conteúdo (HTML)",
+      "content": "Conteúdo",
+      "emptyContent": "Escreva o conteúdo do e-mail para poder enviar.",
       "scheduledAt": "Agendar para",
       "scheduledAtHelp": "Opcional. Em branco, a mensagem é enviada assim que possível.",
       "send": "Enviar",
@@ -242,6 +243,37 @@
       "notFound": "Mensagem não encontrada.",
       "genericError": "Não foi possível criar a mensagem. Tente novamente.",
       "attemptsFailed": "Não foi possível carregar as tentativas."
+    },
+    "editor": {
+      "modes": {
+        "visual": "Visual",
+        "html": "HTML",
+        "preview": "Prévia"
+      },
+      "toolbar": "Formatação",
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "underline": "Sublinhado",
+      "strike": "Tachado",
+      "bulletList": "Lista com marcadores",
+      "orderedList": "Lista numerada",
+      "quote": "Citação",
+      "link": "Link",
+      "removeLink": "Remover link",
+      "image": "Imagem",
+      "imageAlt": "Descrição da imagem (opcional)",
+      "url": "Endereço (URL)",
+      "invalidUrl": "Informe um endereço válido.",
+      "apply": "Aplicar",
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "htmlSource": "Código HTML",
+      "lossTitle": "Voltar para o editor visual?",
+      "lossMessage": "O HTML contém marcação que o editor visual não suporta (por exemplo, tabelas, estilos ou classes). Ela será removida. Para mantê-la, cancele e continue editando no modo HTML.",
+      "lossConfirm": "Remover e continuar"
     }
   }
 }

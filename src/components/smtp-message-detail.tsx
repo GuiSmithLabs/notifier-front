@@ -18,6 +18,7 @@ import type { SmtpMessage, SmtpMessageAttempt } from "@/clients/smtp-message-cli
 import { useDateTimeFormat } from "@/hooks/use-date-time-format";
 import { useSmtpConfiguration } from "@/hooks/use-smtp-configuration";
 import { ROUTES } from "@/lib/routes";
+import { HtmlPreview } from "./html-preview";
 import { RefreshButton } from "./refresh-button";
 import { SmtpMessageStatusChip } from "./smtp-message-status-chip";
 
@@ -88,21 +89,7 @@ export function SmtpMessageDetail({
         <Typography variant="h6" component="h2" gutterBottom>
           {t("smtpMessages.detail.content")}
         </Typography>
-        {/* sandbox sem permissões: o HTML da mensagem não executa scripts nem acessa o painel */}
-        <Box
-          component="iframe"
-          title={t("smtpMessages.detail.content")}
-          sandbox=""
-          srcDoc={message.html}
-          sx={{
-            width: "100%",
-            minHeight: 320,
-            border: 1,
-            borderColor: "divider",
-            borderRadius: 1,
-            bgcolor: "#fff",
-          }}
-        />
+        <HtmlPreview title={t("smtpMessages.detail.content")} html={message.html} />
       </Paper>
 
       <Paper sx={{ p: { xs: 2, sm: 3 }, mb: 3 }}>
