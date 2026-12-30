@@ -10,7 +10,11 @@ import { useTranslation } from "react-i18next";
 import type { Project } from "@/clients/project-client";
 import type { SmtpConfiguration } from "@/clients/smtp-configuration-client";
 import { useDateTimeFormat } from "@/hooks/use-date-time-format";
+import { useLatestConnectionTests } from "@/hooks/use-latest-connection-tests";
+import { CONNECTION_STATUSES, toConnectionStatus } from "@/lib/connection-status";
 import { ROUTES } from "@/lib/routes";
+import { ConnectionStatusChip } from "./connection-status-chip";
+import { DateTimeWithSeconds } from "./date-time-with-seconds";
 import { GridToolbarControls } from "./grid-toolbar-controls";
 
 interface SmtpConfigurationsGridProps {
@@ -33,6 +37,7 @@ export function SmtpConfigurationsGrid({
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const dateTime = useDateTimeFormat();
+  const tests = useLatestConnectionTests(configurations);
   const projectNames = useMemo(
     () => new Map(projects.map((project) => [project.id, project.name])),
     [projects],
@@ -76,6 +81,35 @@ export function SmtpConfigurationsGrid({
         ),
       },
       {
+        field: "lastTest",
+        headerName: t("smtpConfigurations.columns.lastTest"),
+        type: "singleSelect",
+        width: 160,
+        valueOptions: CONNECTION_STATUSES.map((value) => ({
+          value,
+          label: t(`smtpConfigurations.connection.${value}`),
+        })),
+        valueGetter: (_value, row) => {
+          const test = tests.get(row.id);
+          return test === undefined ? undefined : toConnectionStatus(row.updatedAt, test);
+        },
+        renderCell: ({ value }) => (value ? <ConnectionStatusChip status={value} /> : "—"),
+      },
+      {
+        field: "lastTestAt",
+        headerName: t("smtpConfigurations.columns.lastTestAt"),
+        type: "dateTime",
+        width: 200,
+        // Teste que não vale mais (configuração editada depois) não mostra data
+        valueGetter: (_value, row) => {
+          const test = tests.get(row.id);
+          return test && toConnectionStatus(row.updatedAt, test) !== "untested"
+            ? new Date(test.createdAt)
+            : null;
+        },
+        renderCell: ({ value }) => (value ? <DateTimeWithSeconds value={value} /> : "—"),
+      },
+      {
         field: "updatedAt",
         headerName: t("smtpConfigurations.columns.updatedAt"),
         type: "dateTime",
@@ -84,7 +118,7 @@ export function SmtpConfigurationsGrid({
         valueFormatter: (value: Date) => dateTime.format(value),
       },
     ],
-    [t, dateTime, projectNames],
+    [t, dateTime, projectNames, tests],
   );
 
   return (

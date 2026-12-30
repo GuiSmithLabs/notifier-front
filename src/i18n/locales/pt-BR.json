@@ -151,7 +151,9 @@
       "fromEmail": "E-mail do remetente",
       "server": "Servidor",
       "active": "Status",
-      "updatedAt": "Atualizado em"
+      "updatedAt": "Atualizado em",
+      "lastTest": "Último teste",
+      "lastTestAt": "Data do último teste"
     },
     "form": {
       "name": "Nome",
@@ -173,9 +175,25 @@
     },
     "errors": {
       "genericError": "Não foi possível salvar. Tente novamente.",
-      "verification": "A conexão com o servidor SMTP falhou e nada foi salvo. Detalhe: {{detail}}",
       "loadFailed": "Não foi possível carregar as configurações SMTP.",
       "notFound": "Configuração SMTP não encontrada."
+    },
+    "connection": {
+      "untested": "Não testada",
+      "working": "Funcionando",
+      "failing": "Não funcionando"
+    },
+    "tests": {
+      "title": "Histórico de testes",
+      "date": "Data",
+      "result": "Resultado",
+      "error": "Erro",
+      "success": "Sucesso",
+      "failure": "Falha",
+      "empty": "Nenhum teste até agora.",
+      "loadFailed": "Não foi possível carregar os testes.",
+      "previousPage": "Página anterior",
+      "nextPage": "Próxima página"
     }
   },
   "smtpMessages": {

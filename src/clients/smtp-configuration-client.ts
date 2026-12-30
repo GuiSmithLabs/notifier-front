@@ -35,6 +35,14 @@ export type UpdateSmtpConfigurationInput = Partial<
   active?: boolean;
 };
 
+export interface SmtpConfigurationTest {
+  id: string;
+  smtpConfigurationId: string;
+  success: boolean;
+  error: string | null;
+  createdAt: string;
+}
+
 const BASE = "/v1/smtp-configuration";
 const byId = (id: string) => `${BASE}/${encodeURIComponent(id)}`;
 
@@ -45,6 +53,12 @@ export const smtpConfigurationClient = {
     request<SmtpConfiguration>(BASE, { method: "POST", body: input }),
   update: (id: string, input: UpdateSmtpConfigurationInput) =>
     request<SmtpConfiguration>(byId(id), { method: "PATCH", body: input }),
+  listTests: (id: string) => fetchAllPages<SmtpConfigurationTest>(`${byId(id)}/tests`),
+  // A API devolve os testes do mais novo para o mais antigo
+  latestTest: async (id: string): Promise<SmtpConfigurationTest | null> => {
+    const { data } = await request<{ data: SmtpConfigurationTest[] }>(`${byId(id)}/tests?size=1`);
+    return data[0] ?? null;
+  },
   // 204 quando a conexão com o servidor SMTP funciona; 422 com o motivo quando falha
   verify: (id: string) => request<void>(`${byId(id)}/verify`),
 };

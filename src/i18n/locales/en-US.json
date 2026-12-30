@@ -151,7 +151,9 @@
       "fromEmail": "Sender e-mail",
       "server": "Server",
       "active": "Status",
-      "updatedAt": "Updated at"
+      "updatedAt": "Updated at",
+      "lastTest": "Last test",
+      "lastTestAt": "Last test date"
     },
     "form": {
       "name": "Name",
@@ -173,9 +175,25 @@
     },
     "errors": {
       "genericError": "Could not save. Try again.",
-      "verification": "The connection to the SMTP server failed and nothing was saved. Detail: {{detail}}",
       "loadFailed": "Could not load the SMTP configurations.",
       "notFound": "SMTP configuration not found."
+    },
+    "connection": {
+      "untested": "Not tested",
+      "working": "Working",
+      "failing": "Not working"
+    },
+    "tests": {
+      "title": "Test history",
+      "date": "Date",
+      "result": "Result",
+      "error": "Error",
+      "success": "Success",
+      "failure": "Failure",
+      "empty": "No tests so far.",
+      "loadFailed": "Could not load the tests.",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
     }
   },
   "smtpMessages": {

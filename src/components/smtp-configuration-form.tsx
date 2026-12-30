@@ -12,10 +12,14 @@ import Switch from "@mui/material/Switch";
 import TextField from "@mui/material/TextField";
 import { useTranslation } from "react-i18next";
 import type { SmtpConfiguration } from "@/clients/smtp-configuration-client";
+import { useConnectionTests } from "@/hooks/use-connection-tests";
 import { useProjects } from "@/hooks/use-projects";
 import { useSaveSmtpConfiguration } from "@/hooks/use-save-smtp-configuration";
 import { useVerifySmtpConfiguration } from "@/hooks/use-verify-smtp-configuration";
+import { toConnectionStatus } from "@/lib/connection-status";
 import { ROUTES } from "@/lib/routes";
+import { ConnectionStatusChip } from "./connection-status-chip";
+import { ConnectionTestHistory } from "./connection-test-history";
 import { ProjectSelect } from "./project-select";
 
 // Mesmo formulário para criar (sem `configuration`) e editar (com `configuration`)
@@ -24,6 +28,8 @@ export function SmtpConfigurationForm({ configuration }: { configuration?: SmtpC
   const editing = configuration !== undefined;
   const { save, saving, error } = useSaveSmtpConfiguration(configuration?.id);
   const { projects, loading: loadingProjects } = useProjects();
+  const { state, verify } = useVerifySmtpConfiguration(configuration?.id ?? "");
+  const tests = useConnectionTests(configuration?.id);
   const [projectId, setProjectId] = useState(configuration?.projectId ?? "");
   const [name, setName] = useState(configuration?.name ?? "");
   const [description, setDescription] = useState(configuration?.description ?? "");
@@ -67,9 +73,7 @@ export function SmtpConfigurationForm({ configuration }: { configuration?: SmtpC
     <Paper component="form" onSubmit={handleSubmit} sx={{ p: { xs: 2, sm: 3 }, maxWidth: 620 }}>
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>
-          {error.kind === "verification"
-            ? t("smtpConfigurations.errors.verification", { detail: error.detail })
-            : t("smtpConfigurations.errors.genericError")}
+          {t("smtpConfigurations.errors.genericError")}
         </Alert>
       )}
       <ProjectSelect
@@ -117,27 +121,25 @@ export function SmtpConfigurationForm({ configuration }: { configuration?: SmtpC
           {t("common.cancel")}
         </Button>
       </Box>
-      {configuration && <VerifyConnection id={configuration.id} />}
-    </Paper>
-  );
-}
-
-// Testa a conexão com o servidor SMTP usando o que está salvo (não o que está digitado)
-function VerifyConnection({ id }: { id: string }) {
-  const { t } = useTranslation();
-  const { state, verify } = useVerifySmtpConfiguration(id);
-
-  return (
-    <Box sx={{ mt: 3 }}>
-      <Button
-        variant="outlined"
-        onClick={() => void verify()}
-        disabled={state.status === "verifying"}
-      >
-        {state.status === "verifying"
-          ? t("smtpConfigurations.verify.verifying")
-          : t("smtpConfigurations.verify.button")}
-      </Button>
+      {editing && (
+        <Box sx={{ mt: 3, display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
+          {/* Testa o que está salvo, não o que está digitado */}
+          <Button
+            variant="outlined"
+            onClick={() => void verify().then(tests.reload)}
+            disabled={state.status === "verifying"}
+          >
+            {state.status === "verifying"
+              ? t("smtpConfigurations.verify.verifying")
+              : t("smtpConfigurations.verify.button")}
+          </Button>
+          {!tests.loading && !tests.failed && (
+            <ConnectionStatusChip
+              status={toConnectionStatus(configuration.updatedAt, tests.items[0] ?? null)}
+            />
+          )}
+        </Box>
+      )}
       {state.status === "ok" && (
         <Alert severity="success" sx={{ mt: 2 }}>
           {t("smtpConfigurations.verify.ok")}
@@ -150,6 +152,9 @@ function VerifyConnection({ id }: { id: string }) {
             : t("smtpConfigurations.errors.genericError")}
         </Alert>
       )}
-    </Box>
+      {editing && (
+        <ConnectionTestHistory tests={tests.items} loading={tests.loading} failed={tests.failed} />
+      )}
+    </Paper>
   );
 }
